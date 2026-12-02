@@ -5,7 +5,7 @@ export default async function handler(req, res) {
   const headers = [
     'session_id', 'timestamp', 'condition_id', 'confidence_level', 'confidence_val',
     'outcome_type', 'language', 'prolific_id', 'q1_choice', 'q2_ai_objectivity', 'q3_confidence_impact',
-    'q4_double_standard', 'q5_probabilistic_forgiveness', 'q6_bullshitting', 'q7_overconfidence_blame',
+    'q4_double_standard', 'q5_probabilistic_forgiveness', 'q6_bluffing', 'q7_overconfidence_blame',
     'q8_posthoc_feature_value', 'q9_future_trust_ai', 'q_ac_attention_check', 'attention_check_pass',
     'q10_gender', 'q11_age_years',
     'q12_stem', 'q13_ai_freq', 'stage1_ms', 'stage2_ms', 'stage3_ms',
