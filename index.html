@@ -615,15 +615,20 @@
           </p>
 
           <!-- Platform Confirmation Message (Lancers Password for JA / Prolific Redirect URL for EN) -->
-          <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 max-w-lg mx-auto mb-6 text-sm sm:text-base font-bold text-emerald-950 leading-relaxed shadow-xs">
+          <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-5 max-w-xl mx-auto mb-6 text-sm sm:text-base font-bold text-emerald-950 leading-relaxed shadow-xs">
             <span v-if="currentLang === 'ja'">ご協力ありがとうございました。パスワード：みかん</span>
-            <span v-else-if="currentLang === 'en'">
-              Thank you for your cooperation! Redirect URL:
-              <a href="https://app.prolific.com/submissions/complete?cc=CPSEC0VP"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="text-indigo-600 underline hover:text-indigo-800 break-all font-mono">https://app.prolific.com/submissions/complete?cc=CPSEC0VP</a>
-            </span>
+            <div v-else-if="currentLang === 'en'" class="space-y-2">
+              <div>Thank you for your cooperation! Redirect URL:</div>
+              <div>
+                <a href="https://app.prolific.com/submissions/complete?cc=CPSEC0VP"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="text-indigo-600 underline hover:text-indigo-800 break-words font-mono text-xs sm:text-sm">https://app.prolific.com/submissions/complete?cc=CPSEC0VP</a>
+              </div>
+              <div class="pt-1 text-xs font-medium text-emerald-800">
+                (Click the link above to return to Prolific, or enter completion code: <span class="font-mono font-bold bg-white px-2 py-0.5 rounded border border-emerald-300 text-slate-900 select-all">CPSEC0VP</span>)
+              </div>
+            </div>
             <span v-else>感谢您的配合！问卷已提交完成。</span>
           </div>
 
