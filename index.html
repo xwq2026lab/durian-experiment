@@ -127,12 +127,13 @@
           <!-- Prolific ID Question (English Version Only, right after Informed Consent) -->
           <div v-if="currentLang === 'en'" class="mb-6 p-4 bg-white border border-indigo-200 rounded-xl shadow-2xs">
             <label for="prolific_id_input" class="block text-xs sm:text-sm font-bold text-slate-900 mb-2">
-              Your Prolific ID:
+              Your Prolific ID: <span class="text-rose-500">*</span>
             </label>
             <input id="prolific_id_input"
                    type="text"
+                   required
                    v-model.trim="formData.prolificId"
-                   placeholder="Enter your Prolific ID"
+                   placeholder="Enter your Prolific ID (Required)"
                    class="w-full sm:w-80 p-2.5 bg-slate-50 border border-slate-300 focus:bg-white focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 outline-none rounded-lg text-xs sm:text-sm font-mono text-slate-900 transition">
           </div>
 
@@ -754,7 +755,8 @@
           }
         };
 
-        const isStage1Complete = computed(() => hasConsented.value && formData.value.q1 && formData.value.q2 && formData.value.q3 && formData.value.q4);
+        const isProlificIdValid = computed(() => currentLang.value !== 'en' || isPreviewMode.value || (formData.value.prolificId && formData.value.prolificId.trim().length > 0));
+        const isStage1Complete = computed(() => hasConsented.value && isProlificIdValid.value && formData.value.q1 && formData.value.q2 && formData.value.q3 && formData.value.q4);
         const isStage2Complete = computed(() => formData.value.q5 && formData.value.q6 && formData.value.q7 && formData.value.q8 && formData.value.q9 && formData.value.q_ac);
         const isValidAge = computed(() => {
           const n = Number(formData.value.q11);
